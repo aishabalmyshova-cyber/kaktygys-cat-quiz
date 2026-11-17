@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Қақтығыстар әлемі — ойын</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--ink:#111;--paper:#fffefa;--muted:#777;--mint:#dff1e9;--pink:#ffe6e2}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f2;color:var(--ink);font-family:'Nunito',Arial,sans-serif;padding:18px;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.shell{width:min(1280px,100%);aspect-ratio:16/9;min-height:680px;margin:auto;background:var(--paper);border:2px solid #111;border-radius:22px;box-shadow:9px 10px 0 #111;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 30px;border-bottom:2px dashed #222}
+.brand{font-size:13px;font-weight:900;letter-spacing:1px}
+.paw{font-size:25px}
+main{padding:22px 4.5% 12px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);grid-template-rows:auto minmax(0,1fr);gap:14px 28px;align-items:center;flex:1;min-height:0}
+.kicker{font-size:13px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:#555}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.02;margin:12px 0 14px;font-weight:900;letter-spacing:-1.5px}
+.lead{font-size:17px;color:#555;max-width:560px;line-height:1.5}
+.cat-card{grid-column:2;grid-row:1 / 3;min-height:0;height:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.cat{width:230px;height:235px;position:relative;transition:transform .25s}
+.cat .body{position:absolute;bottom:0;left:43px;width:145px;height:145px;background:#090909;border-radius:48% 48% 22% 22%}
+.cat .head{position:absolute;top:15px;left:48px;width:135px;height:125px;background:#090909;border-radius:48% 48% 42% 42%}
+.ear{position:absolute;top:0;width:0;height:0;border-left:27px solid transparent;border-right:27px solid transparent;border-bottom:52px solid #090909}
+.ear.left{left:47px;transform:rotate(-17deg)}.ear.right{right:46px;transform:rotate(17deg)}
+.eye{position:absolute;top:63px;width:22px;height:28px;background:white;border-radius:50%}
+.eye:after{content:'';position:absolute;left:9px;top:8px;width:4px;height:12px;background:#111;border-radius:50%}
+.eye.l{left:77px}.eye.r{right:76px}
+.nose{position:absolute;top:101px;left:111px;width:10px;height:7px;background:#f4b5ad;clip-path:polygon(50% 100%,0 0,100% 0)}
+.mouth{position:absolute;top:108px;left:105px;width:22px;height:12px;border-bottom:2px solid white;border-radius:0 0 50% 50%}
+.tail{position:absolute;right:8px;bottom:5px;width:25px;height:110px;border:12px solid #090909;border-left:0;border-bottom:0;border-radius:0 45px 0 0;transform:rotate(7deg)}
+.cat.happy{transform:translateY(-5px) rotate(-2deg)}
+.cat.happy .eye{height:7px;top:72px;border-radius:50%;background:transparent;border-top:4px solid white}
+.cat.happy .eye:after{display:none}
+.cat.happy .mouth{height:18px;border:2px solid white;border-top:0;border-radius:0 0 18px 18px}
+.cat.sad{transform:translateY(5px) rotate(2deg)}
+.cat.sad .eye{height:22px;top:67px}
+.cat.sad .mouth{top:118px;border:0;border-top:2px solid white;border-radius:50% 50% 0 0}
+.cat.sad:after{content:'💧';position:absolute;right:27px;top:92px;font-size:22px}
+.spark{position:absolute;font-size:26px}.s1{top:22px;right:10%}.s2{bottom:25px;left:8%}
+.game{grid-column:1;grid-row:2;border-top:2px dashed #222;padding-top:16px;align-self:stretch;min-width:0}
+.gamehead{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+.gamehead h2{font-size:26px;margin:0;font-weight:900}
+.progress{font-weight:800;font-size:14px;background:#f0eee9;padding:9px 15px;border-radius:30px}
+.bar{height:9px;background:#eee;border-radius:20px;margin:16px 0 24px;overflow:hidden}.fill{height:100%;width:0;background:#111;transition:width .3s}
+.question{font-size:clamp(18px,2vw,24px);font-weight:900;line-height:1.3;margin:0 0 15px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{font:700 15px 'Nunito',sans-serif;text-align:left;padding:12px 14px;background:white;border:2px solid #171717;border-radius:15px;cursor:pointer;transition:.15s;min-height:58px}
+.answer:hover{background:#f2eee8;transform:translateY(-2px);box-shadow:3px 4px 0 #111}
+.answer:disabled{cursor:default;opacity:1}
+.answer.correct{background:#dff1e9;border-color:#267568}.answer.wrong{background:#ffe6e2;border-color:#d77c6b}
+.feedback{display:flex;align-items:center;gap:15px;min-height:76px;margin-top:18px;padding:13px 17px;background:#f5f3ef;border-radius:16px;font-weight:800}
+.mini-cat{font-size:37px}
+.next{display:none;margin-top:16px;border:0;background:#111;color:white;font:900 16px 'Nunito';padding:14px 24px;border-radius:30px;cursor:pointer}
+.next:hover{background:#333}
+.result{display:none;text-align:center;padding:28px 10px}.result h2{font-size:36px;margin:8px}.result p{font-size:18px;color:#555}
+.restart{border:2px solid #111;background:white;padding:13px 23px;border-radius:30px;font:900 16px 'Nunito';cursor:pointer}
+footer{text-align:center;padding:0 20px 12px;color:#777;font-size:12px}
+@media(max-width:850px){body{padding:8px}.shell{aspect-ratio:auto;min-height:100vh}.top{padding:13px 18px}main{grid-template-columns:minmax(0,1.15fr) minmax(190px,.85fr);padding:18px 4%;gap:10px 14px}.cat{transform:scale(.78)}.cat.happy{transform:scale(.78) translateY(-5px) rotate(-2deg)}.cat.sad{transform:scale(.78) translateY(5px) rotate(2deg)}h1{font-size:clamp(30px,5vw,46px)}.lead{font-size:14px}.answers{grid-template-columns:1fr}.answer{min-height:48px;padding:10px 12px;font-size:14px}.question{font-size:18px}.gamehead h2{font-size:21px}.feedback{font-size:13px}}
+@media(max-width:560px){main{grid-template-columns:1fr;grid-template-rows:auto auto auto}.cat-card{grid-column:1;grid-row:2;min-height:180px;height:180px}.game{grid-column:1;grid-row:3}.cat{transform:scale(.68)}.cat.happy{transform:scale(.68) translateY(-5px) rotate(-2deg)}.cat.sad{transform:scale(.68) translateY(5px) rotate(2deg)}.answers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <div class="top"><div class="brand">LITTLE CONFLICT EXPLORERS</div><div class="paw">☼　✦　🐾</div></div>
+ <main>
+  <section>
+   <div class="kicker">Интерактивті сұрақ-жауап ойыны</div>
+   <h1>Қақтығыстар<br>әлемі</h1>
+   <p class="lead">Білім беру ортасындағы қақтығыстар туралы біліміңді тексер! Дұрыс жауап берсең — мысық қуанады, қателессең — сәл мұңаяды.</p>
+  </section>
+  <div class="cat-card">
+   <span class="spark s1">✧</span><span class="spark s2">✦</span>
+   <div class="cat" id="cat" aria-label="Мысық">
+    <div class="ear left"></div><div class="ear right"></div><div class="head"></div><div class="body"></div>
+    <div class="eye l"></div><div class="eye r"></div><div class="nose"></div><div class="mouth"></div><div class="tail"></div>
+   </div>
+  </div>
+  <section class="game" id="game">
+   <div class="gamehead"><h2>Біліміңді сына!</h2><div class="progress" id="progress">1 / 5 сұрақ</div></div>
+   <div class="bar"><div class="fill" id="fill"></div></div>
+   <p class="question" id="question"></p>
+   <div class="answers" id="answers"></div>
+   <div class="feedback" id="feedback"><span class="mini-cat">🐱</span><span>Жауап нұсқасын таңда!</span></div>
+   <button class="next" id="next">Келесі сұрақ →</button>
+  </section>
+  <section class="result" id="result">
+   <div style="font-size:64px" id="resultEmoji">🎉</div>
+   <h2>Ойын аяқталды!</h2>
+   <p id="scoreText"></p>
+   <button class="restart" onclick="restartGame()">Қайта ойнау ↻</button>
+  </section>
+ </main>
+ <footer>Қақтығысты түсіну — оны шешудің алғашқы қадамы ♡</footer>
+</div>
+<script>
+const questions=[
+ {q:"1. Қақтығыстың негізгі үш сипаттамасын атаңыз.",a:["Қарама-қайшылық, шиеленіс және әрекет","Достық, сенім және қолдау","Тәртіп, талап және бақылау","Оқу, демалыс және ойын"],c:0,why:"Дұрыс! Қақтығыс қарама-қайшылықтан туындап, шиеленіс пен әрекет арқылы көрінеді."},
+ {q:"2. Білім беру ортасында қақтығыс кімдердің арасында туындауы мүмкін?",a:["Тек оқушылар арасында","Оқушылар, мұғалімдер, ата-аналар және әкімшілік арасында","Тек мұғалімдер арасында","Тек ата-аналар арасында"],c:1,why:"Дұрыс! Қақтығыс білім беру ортасындағы барлық қатысушылар арасында болуы мүмкін."},
+ {q:"3. Қақтығыстың пайда болуына әсер ететін себептерді таңдаңыз.",a:["Тек сабақ кестесі","Тек бағаның төмен болуы","Ақпараттың бұрмалануы, ресурстар тапшылығы, құндылықтар қайшылығы және стресс","Тек ауа райы"],c:2,why:"Дұрыс! Бұған қарым-қатынас мәселелері, әртүрлілік, ресурстар тапшылығы, құндылықтар қайшылығы және психологиялық факторлар жатады."},
+ {q:"4. «Мен-хабарлама» әдісінің мәні неде?",a:["Қарсы тарапты кінәлау","Өз сезіміңді айыптамай, сабырлы түрде жеткізу","Әңгімеден бас тарту","Өз пікіріңді міндеттеу"],c:1,why:"Дұрыс! Бұл әдіс өз сезімің мен көзқарасыңды агрессиясыз жеткізуге көмектеседі."},
+ {q:"5. Дұрыс басқарылған қақтығыстың оң нәтижесі қандай?",a:["Түсініспеушілікті күшейту","Қарым-қатынасты тоқтату","Оқу сапасын төмендету","Өзгені түсіну, оқу сапасы мен психологиялық ахуалды жақсарту"],c:3,why:"Дұрыс! Дұрыс басқарылған қақтығыс өзара түсіністікті арттырып, ұжымдағы ахуалды жақсартады."}
+];
+let index=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
+function render(){
+ locked=false;$("progress").textContent=(index+1)+" / "+questions.length+" сұрақ";
+ $("fill").style.width=(index/questions.length*100)+"%";
+ $("question").textContent=questions[index].q;
+ $("answers").innerHTML="";
+ questions[index].a.forEach((answer,i)=>{
+  const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;b.onclick=()=>choose(i);$("answers").appendChild(b);
+ });
+ $("feedback").innerHTML='<span class="mini-cat">🐱</span><span>Жауап нұсқасын таңда!</span>';
+ $("next").style.display="none";$("cat").className="cat";
+}
+function choose(choice){
+ if(locked)return;locked=true;const q=questions[index],buttons=[...$("answers").children],correct=choice===q.c;
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add("correct");else if(i===choice)b.classList.add("wrong")});
+ if(correct){score++;$("cat").className="cat happy";$("feedback").innerHTML='<span class="mini-cat">😸</span><span>'+q.why+'</span>'}
+ else{$("cat").className="cat sad";$("feedback").innerHTML='<span class="mini-cat">😿</span><span>Бұл жолы дұрыс болмады. Дұрыс жауап: '+String.fromCharCode(65+q.c)+'. '+q.a[q.c]+'</span>'}
+ $("next").style.display="inline-block";$("next").textContent=index===questions.length-1?"Нәтижені көру →":"Келесі сұрақ →";
+}
+$("next").onclick=()=>{
+ index++;if(index<questions.length)render();else finish();
+};
+function finish(){
+ $("game").style.display="none";$("result").style.display="block";$("fill").style.width="100%";
+ $("resultEmoji").textContent=score>=4?"😻":score>=2?"🐱":"😿";
+ $("scoreText").textContent="Сен "+questions.length+" сұрақтың "+score+"-іне дұрыс жауап бердің. "+(score===5?"Тамаша нәтиже!":score>=3?"Жақсы жұмыс! Тағы бір рет байқап көр!":"Қайталап ойнап, біліміңді бекіт!");$("cat").className=score>=3?"cat happy":"cat sad";
+}
+function restartGame(){index=0;score=0;$("result").style.display="none";$("game").style.display="block";render()}
+render();
+</script>
+</body></html>
